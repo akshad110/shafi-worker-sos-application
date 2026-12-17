@@ -30,6 +30,7 @@ public final class Dtos {
         public String role;
         public String status;
         public boolean mobileVerified;
+        public boolean available24x7;
     }
 
     public static class JobItem {
@@ -220,6 +221,7 @@ public final class Dtos {
         public List<String> preferredShifts;
         public List<String> preferredLocations;
         public List<String> unavailableDates;
+        public boolean available24x7;
         public boolean onboardingSubmitted;
         public String verificationStatus;
     }

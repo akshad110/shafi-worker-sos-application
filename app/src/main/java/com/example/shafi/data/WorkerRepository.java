@@ -29,12 +29,13 @@ public class WorkerRepository {
         database = AppDatabase.get(context);
     }
 
-    public Dtos.AuthResult register(String name, String email, String password, String role) throws IOException, ApiException {
+    public Dtos.AuthResult register(String name, String email, String password, String role, boolean available24x7) throws IOException, ApiException {
         Map<String, Object> body = new HashMap<>();
         body.put("fullName", name);
         body.put("email", email);
         body.put("password", password);
         body.put("healthcareRole", role);
+        body.put("available24x7", available24x7);
         body.put("consent", true);
         Dtos.AuthResult result = unwrap(api.register(body).execute());
         if (result.accessToken != null) store(result);

@@ -44,6 +44,7 @@ api.post('/auth/register', async (req, res, next) => {
       email: z.string().email('Enter a valid email address'),
       password,
       healthcareRole: z.string().min(2, 'Enter your preferred healthcare role'),
+      available24x7: z.boolean().optional().default(false),
       consent: z.boolean().refine((value) => value, 'Accept the terms and privacy policy'),
     }), req.body);
     const created = await auth.register(body);
@@ -130,6 +131,7 @@ api.get('/workers/me/availability', requireAuth, requireRole('WORKER'), async (r
       preferredShifts: profile.profile.preferredShifts,
       unavailableDates: profile.profile.unavailableDates,
       preferredLocations: profile.profile.preferredLocations,
+      available24x7: Boolean(profile.profile.available24x7),
     });
   } catch (error) { next(error); }
 });

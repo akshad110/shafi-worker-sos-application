@@ -19,6 +19,7 @@ function publicUser(user: {
   role: string;
   status: string;
   mobileVerified: boolean;
+  available24x7?: boolean;
   hospitalId?: unknown;
 }) {
   return {
@@ -29,6 +30,7 @@ function publicUser(user: {
     role: user.role,
     status: user.status,
     mobileVerified: user.mobileVerified,
+    available24x7: Boolean(user.available24x7),
     hospitalId: user.hospitalId ? String(user.hospitalId) : null,
   };
 }
@@ -84,6 +86,7 @@ export async function register(input: {
   email: string;
   password: string;
   healthcareRole: string;
+  available24x7?: boolean;
   consent: boolean;
 }) {
   if (!input.consent) {
@@ -104,10 +107,12 @@ export async function register(input: {
     passwordHash: await bcrypt.hash(input.password, 10),
     status: providedMobile ? 'PENDING' : 'ACTIVE',
     mobileVerified: false,
+    available24x7: Boolean(input.available24x7),
   });
   await WorkerProfile.create({
     userId: user._id,
     healthcareRole: input.healthcareRole.trim(),
+    available24x7: Boolean(input.available24x7),
     consentAcceptedAt: new Date(),
     verificationStatus: 'INCOMPLETE',
   });

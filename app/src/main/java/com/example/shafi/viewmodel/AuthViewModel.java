@@ -33,9 +33,9 @@ public class AuthViewModel extends AndroidViewModel {
         AppExecutors.IO.execute(() -> run(() -> repository.login(email, password)));
     }
 
-    public void register(String name, String email, String password, String role) {
+    public void register(String name, String email, String password, String role, boolean available24x7) {
         result.setValue(Resource.loading());
-        AppExecutors.IO.execute(() -> run(() -> repository.register(name, email, password, role)));
+        AppExecutors.IO.execute(() -> run(() -> repository.register(name, email, password, role, available24x7)));
     }
 
     public void sendOtp(String mobile, String purpose) {

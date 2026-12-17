@@ -12,6 +12,7 @@ const userSchema = new Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   passwordHash: { type: String },
   mobileVerified: { type: Boolean, default: false },
+  available24x7: { type: Boolean, default: false },
   status: { type: String, enum: ['PENDING', 'ACTIVE', 'SUSPENDED'], default: 'PENDING', index: true },
   hospitalId: { type: Schema.Types.ObjectId, ref: 'Hospital' },
   devices: [{
@@ -63,6 +64,7 @@ const workerProfileSchema = new Schema({
     shifts: [{ type: String }],
   }],
   unavailableDates: [{ type: String }],
+  available24x7: { type: Boolean, default: false },
   onboardingStep: { type: Number, default: 1 },
   onboardingSubmitted: { type: Boolean, default: false },
   verificationStatus: {

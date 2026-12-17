@@ -127,6 +127,7 @@ function profilePayload(user: any, profile: any) {
       role: user.role,
       status: user.status,
       mobileVerified: user.mobileVerified,
+      available24x7: Boolean(user.available24x7 ?? profile.available24x7),
     },
     profile,
     completion: profileCompletion(user, profile),
@@ -169,6 +170,10 @@ export async function updateProfile(userId: string, patch: Record<string, unknow
   if (patch.experienceYears !== undefined && patch.experienceYears !== null && patch.experienceYears !== '') {
     profile.experienceYears = Number(patch.experienceYears);
   }
+  if (typeof patch.available24x7 === 'boolean') {
+    user.available24x7 = patch.available24x7;
+    profile.available24x7 = patch.available24x7;
+  }
   if (patch.onboardingStep !== undefined) {
     profile.onboardingStep = Number(patch.onboardingStep);
   }
@@ -197,12 +202,17 @@ export async function updateAvailability(userId: string, patch: Record<string, u
   if (Array.isArray(patch.preferredLocations)) {
     profile.preferredLocations = (patch.preferredLocations as unknown[]).map(String);
   }
+  if (typeof patch.available24x7 === 'boolean') {
+    profile.available24x7 = patch.available24x7;
+    await User.updateOne({ _id: userId }, { available24x7: patch.available24x7 });
+  }
   await profile.save();
   return {
     weeklyAvailability: profile.weeklyAvailability,
     preferredShifts: profile.preferredShifts,
     unavailableDates: profile.unavailableDates,
     preferredLocations: profile.preferredLocations,
+    available24x7: Boolean(profile.available24x7),
   };
 }
 

@@ -7,6 +7,7 @@ import android.util.Patterns;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -33,6 +34,7 @@ public class Signup extends AppCompatActivity {
         EditText role = findViewById(R.id.et_signup_role);
         EditText password = findViewById(R.id.et_signup_password);
         EditText confirm = findViewById(R.id.et_signup_confirm);
+        RadioGroup available24x7Group = findViewById(R.id.rg_signup_available_24x7);
         CheckBox consent = findViewById(R.id.cb_consent);
         TextView error = findViewById(R.id.tv_signup_error);
         TextView loginLink = findViewById(R.id.tv_login_link);
@@ -69,12 +71,18 @@ public class Signup extends AppCompatActivity {
                 show(error, "Password and confirm password must match.");
                 return;
             }
+            int selectedAvailability = available24x7Group.getCheckedRadioButtonId();
+            if (selectedAvailability == -1) {
+                show(error, "Select whether you are 24/7 available.");
+                return;
+            }
+            boolean available24x7 = selectedAvailability == R.id.rb_available_24x7_yes;
             if (!consent.isChecked()) {
                 show(error, "Accept the terms and privacy policy to create an account.");
                 return;
             }
             error.setVisibility(View.GONE);
-            viewModel.register(nameValue, emailValue, passwordValue, roleValue);
+            viewModel.register(nameValue, emailValue, passwordValue, roleValue, available24x7);
         });
         loginLink.setOnClickListener(v -> {
             startActivity(new Intent(this, login.class));
